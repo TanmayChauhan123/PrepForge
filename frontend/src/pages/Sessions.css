@@ -375,3 +375,100 @@
   font-size: 12px;
   line-height: 1.7;
 }
+
+/* =================================
+   SESSIONS PAGE - GLOBAL THEME
+================================= */
+
+.sessions-page {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.sessions-header > p {
+  color: var(--accent-light);
+}
+
+.sessions-header > span,
+.sessions-summary span,
+.sessions-card-info p,
+.sessions-message,
+.sessions-empty p {
+  color: var(--text-secondary);
+}
+
+.sessions-summary > div,
+.sessions-content {
+  background: var(--bg-card);
+  border-color: var(--border);
+}
+
+.sessions-summary > div:hover {
+  border-color: var(--accent-light);
+}
+
+.sessions-summary strong {
+  color: var(--text-primary);
+}
+
+.sessions-toolbar h2,
+.sessions-card-info h3,
+.sessions-empty h3 {
+  color: var(--text-primary);
+}
+
+.sessions-filters button {
+  background: var(--bg-secondary);
+  border-color: var(--border);
+  color: var(--text-secondary);
+}
+
+.sessions-filters button:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent-light);
+  color: var(--accent-light);
+}
+
+.sessions-filters button.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-light);
+  box-shadow: 0 0 12px var(--accent-soft);
+}
+
+.sessions-card {
+  background: var(--bg-secondary);
+  border-color: var(--border);
+}
+
+.sessions-card:hover {
+  background: var(--bg-card);
+  border-color: var(--accent-light);
+}
+
+.sessions-card-icon,
+.sessions-empty-icon {
+  background: var(--accent-soft);
+  border-color: var(--border);
+  color: var(--accent-light);
+}
+
+.sessions-card-result > strong {
+  color: var(--accent-light);
+}
+
+.sessions-status.in-progress {
+  color: var(--accent-light);
+  background: var(--accent-soft);
+  border-color: var(--border);
+}
+
+.sessions-empty a {
+  color: var(--accent-light);
+  background: var(--accent-soft);
+  border-color: var(--border);
+}
+
+.sessions-empty a:hover {
+  border-color: var(--accent);
+}

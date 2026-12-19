@@ -7,6 +7,10 @@
     color 180ms ease;
 }
 
+/* =====================================
+   SIDEBAR
+===================================== */
+
 .app-sidebar {
   position: fixed;
   inset: 0 auto 0 0;
@@ -14,8 +18,11 @@
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  width: 178px;
-  padding: 24px 10px;
+
+  /* Exact 20:80 desktop layout */
+  width: 20vw;
+  padding: 32px 20px;
+
   background: var(--bg-secondary);
   border-right: 1px solid var(--border);
 }
@@ -23,50 +30,58 @@
 .app-sidebar-brand {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 12px;
   padding: 0 8px;
-  margin-bottom: 38px;
+  margin-bottom: 48px;
   color: var(--accent-light);
   font-family: "Space Grotesk", sans-serif;
-  font-size: 15px;
+  font-size: 19px;
   font-weight: 700;
 }
 
 .app-sidebar-brand img {
-  width: 27px;
-  height: 27px;
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
   flex-shrink: 0;
-  object-fit: contain;
-  border-radius: 7px;
-  filter: drop-shadow(0 0 9px var(--accent-soft));
+  object-fit: cover;
+  padding: 3px;
+  box-sizing: border-box;
+  border-radius: 12px;
+  background: linear-gradient(
+    145deg,
+    rgba(124, 108, 255, 0.22),
+    rgba(59, 130, 246, 0.18)
+  );
+  border: 1px solid rgba(164, 154, 255, 0.35);
+  box-shadow: 0 3px 12px rgba(124, 108, 255, 0.2);
 }
 
 .sidebar-section-label {
-  margin: 0 8px 12px;
+  margin: 0 10px 16px;
   color: var(--text-muted);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.14em;
 }
 
 .sidebar-navigation {
   display: grid;
-  gap: 5px;
+  gap: 9px;
 }
 
 .sidebar-link {
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-height: 38px;
-  padding: 9px 10px;
+  gap: 12px;
+  min-height: 46px;
+  padding: 11px 12px;
   color: var(--text-secondary);
   border: 1px solid transparent;
-  border-radius: 9px;
+  border-radius: 10px;
   text-decoration: none;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 500;
-
   transition:
     color 180ms ease,
     background 180ms ease,
@@ -75,6 +90,8 @@
 }
 
 .sidebar-link svg {
+  width: 18px;
+  height: 18px;
   flex-shrink: 0;
   color: var(--text-muted);
   transition: color 180ms ease;
@@ -103,25 +120,30 @@
 }
 
 .sidebar-account-label {
-  margin-top: 30px;
+  margin-top: 38px;
 }
 
 .sidebar-logout {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   margin-top: auto;
-  padding: 11px 10px;
+  padding: 13px 12px;
   color: var(--text-secondary);
   background: transparent;
   border: 1px solid transparent;
-  border-radius: 9px;
-  font-size: 11px;
+  border-radius: 10px;
+  font-size: 14px;
   cursor: pointer;
   transition:
     color 180ms ease,
     background 180ms ease,
     border-color 180ms ease;
+}
+
+.sidebar-logout svg {
+  width: 18px;
+  height: 18px;
 }
 
 .sidebar-logout:hover {
@@ -130,16 +152,24 @@
   border-color: var(--border);
 }
 
+/* =====================================
+   MAIN WORKSPACE - REMAINING 80%
+===================================== */
+
 .app-main {
   box-sizing: border-box;
   flex: 1;
-  width: calc(100% - 178px);
+  width: 80vw;
   min-width: 0;
   min-height: 100vh;
-  margin-left: 178px;
+  margin-left: 20vw;
   padding: 0;
   background: var(--bg-primary);
 }
+
+/* =====================================
+   TABLET AND MOBILE
+===================================== */
 
 @media (max-width: 700px) {
   .app-sidebar {
@@ -173,6 +203,7 @@
   }
 }
 
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .sidebar-link,
   .sidebar-link svg,
@@ -183,4 +214,105 @@
   .sidebar-link:hover {
     transform: none;
   }
+}
+/* ==========================================
+   PREPFORGE - GLOBAL TEXT SIZE UPGRADE
+========================================== */
+
+/* Main headings */
+.app-layout h1 {
+  font-size: 38px !important;
+  line-height: 1.25 !important;
+}
+
+.app-layout h2 {
+  font-size: 28px !important;
+  line-height: 1.35 !important;
+}
+
+.app-layout h3 {
+  font-size: 21px !important;
+  line-height: 1.4 !important;
+}
+
+/* Paragraphs and descriptions */
+.app-layout p {
+  font-size: 15px !important;
+  line-height: 1.7 !important;
+}
+
+/* Navigation */
+.app-sidebar-brand {
+  font-size: 19px !important;
+}
+
+.sidebar-link,
+.sidebar-logout {
+  font-size: 15px !important;
+}
+
+.sidebar-section-label {
+  font-size: 11px !important;
+}
+
+/* Forms */
+.app-layout label {
+  font-size: 14px !important;
+}
+
+.app-layout input,
+.app-layout select,
+.app-layout textarea {
+  font-size: 15px !important;
+  min-height: 44px;
+}
+
+/* Buttons */
+.app-layout button {
+  font-size: 14px !important;
+}
+
+/* Statistics and scores */
+.app-layout [class*="stat-card"] strong,
+.app-layout [class*="summary"] strong {
+  font-size: 28px !important;
+}
+
+/* Small supporting text */
+.app-layout small {
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+}
+
+/* Responsive adjustment */
+@media (max-width: 700px) {
+  .app-layout h1 {
+    font-size: 30px !important;
+  }
+
+  .app-layout h2 {
+    font-size: 23px !important;
+  }
+
+  .app-layout h3 {
+    font-size: 18px !important;
+  }
+
+  .app-layout p {
+    font-size: 14px !important;
+  }
+}
+/* Brand identity refinement */
+.app-sidebar-brand {
+  gap: 13px;
+  margin-bottom: 52px;
+  font-size: 21px;
+  letter-spacing: -0.4px;
+}
+
+.app-sidebar-brand img {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  border-radius: 14px;
 }

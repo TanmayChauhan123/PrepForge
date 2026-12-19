@@ -144,3 +144,92 @@ a {
   --accent-light: #fb7185;
   --accent-soft: rgba(244, 63, 94, 0.12);
 }
+/* ==========================================
+   PREPFORGE - DESKTOP TYPOGRAPHY
+========================================== */
+
+.app-layout {
+  font-size: 16px;
+}
+
+/* Page headings */
+.app-layout h1 {
+  font-size: 38px !important;
+  line-height: 1.2;
+}
+
+.app-layout h2 {
+  font-size: 27px !important;
+  line-height: 1.3;
+}
+
+.app-layout h3 {
+  font-size: 21px !important;
+  line-height: 1.4;
+}
+
+/* Paragraphs and descriptions */
+.app-layout p,
+.app-layout li {
+  font-size: 15px !important;
+  line-height: 1.65;
+}
+
+/* Labels and supporting text */
+.app-layout label {
+  font-size: 13px !important;
+}
+
+.app-layout small,
+.app-layout [class*="eyebrow"],
+.app-layout [class*="section-label"] {
+  font-size: 12px !important;
+}
+
+/* Sidebar */
+.sidebar-link,
+.sidebar-logout {
+  font-size: 14px;
+}
+
+.sidebar-section-label {
+  font-size: 11px;
+}
+
+/* Buttons */
+.app-layout button {
+  font-size: 14px;
+}
+
+/* Inputs */
+.app-layout input,
+.app-layout select,
+.app-layout textarea {
+  font-size: 15px;
+}
+
+/* Statistics */
+.app-layout [class*="stat-card"] strong,
+.app-layout [class*="summary"] strong {
+  font-size: 27px;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  .app-layout h1 {
+    font-size: 30px !important;
+  }
+
+  .app-layout h2 {
+    font-size: 23px !important;
+  }
+
+  .app-layout h3 {
+    font-size: 18px !important;
+  }
+
+  .app-layout p,
+  .app-layout li {
+    font-size: 14px !important;
+  }
+}

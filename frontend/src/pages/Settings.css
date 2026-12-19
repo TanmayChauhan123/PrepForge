@@ -429,3 +429,59 @@
   outline: 2px solid var(--accent-light);
   outline-offset: 3px;
 }
+/* =================================
+   SETTINGS - GLOBAL THEME POLISH
+================================= */
+
+.settings-sidebar,
+.settings-card {
+  background: var(--bg-secondary);
+  border-color: var(--border);
+}
+
+.settings-nav-item:hover,
+.settings-nav-item.active {
+  background: var(--accent-soft);
+  color: var(--accent-light);
+  border-color: var(--border);
+}
+
+.settings-profile-icon {
+  background: var(--accent-soft);
+  color: var(--accent-light);
+}
+
+.settings-form input:not([type="range"]),
+.settings-form select {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+.settings-form input:focus,
+.settings-form select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.settings-save-button {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.settings-coming-soon > span,
+.settings-count-control strong {
+  color: var(--accent-light);
+}
+
+.settings-toggle-slider {
+  background: var(--text-muted);
+}
+
+.settings-toggle input:checked + .settings-toggle-slider {
+  background: var(--accent);
+}
+
+.settings-toggle input:focus-visible + .settings-toggle-slider {
+  outline-color: var(--accent-light);
+}

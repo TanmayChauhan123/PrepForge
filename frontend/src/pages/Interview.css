@@ -488,3 +488,151 @@
 .interview-finish-button:hover {
   box-shadow: 0 10px 28px rgba(53, 212, 154, 0.22);
 }
+/* =================================
+   GLOBAL THEME INTEGRATION
+================================= */
+
+.interview-page {
+  background:
+    radial-gradient(circle at 80% 5%, var(--accent-soft), transparent 30%),
+    var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.interview-brand,
+.interview-eyebrow,
+.interview-intro .interview-eyebrow,
+.question-label span,
+.answer-editor-label,
+.hint-card-label {
+  color: var(--accent-light);
+}
+
+.interview-brand-logo {
+  filter: drop-shadow(0 0 10px var(--accent-soft));
+}
+
+.interview-intro h1,
+.question-workspace h2,
+.ai-feedback-title {
+  color: var(--text-primary);
+}
+
+.interview-subtitle,
+.question-helper,
+.hint-card-text,
+.ai-feedback-subtitle {
+  color: var(--text-secondary);
+}
+
+.interview-progress,
+.question-workspace,
+.ai-feedback {
+  background: var(--bg-card);
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+
+.interview-progress strong {
+  color: var(--text-muted);
+}
+
+.interview-answer textarea {
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+  border-color: var(--border);
+  scrollbar-color: var(--accent) var(--bg-secondary);
+}
+
+.interview-answer textarea:hover {
+  border-color: var(--accent-light);
+}
+
+.interview-answer textarea:focus {
+  background: var(--bg-secondary);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.interview-answer textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.interview-answer textarea::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+.interview-answer textarea::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-color: var(--bg-secondary);
+}
+
+.interview-answer textarea::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-light);
+}
+
+.interview-answer textarea::-webkit-resizer {
+  background: linear-gradient(
+    135deg,
+    transparent 40%,
+    var(--accent) 42%,
+    var(--accent) 49%,
+    transparent 51%,
+    transparent 62%,
+    var(--accent-light) 64%,
+    var(--accent-light) 71%,
+    transparent 73%
+  );
+}
+
+.evaluate-button,
+.ai-feedback-next,
+.interview-next-button {
+  background: linear-gradient(135deg, var(--accent-light), var(--accent));
+}
+
+.evaluate-button,
+.ai-feedback-next,
+.interview-next-button {
+  box-shadow: 0 8px 24px var(--accent-soft);
+}
+
+.evaluate-button:hover:not(:disabled),
+.ai-feedback-next:hover,
+.interview-next-button:hover {
+  box-shadow: 0 10px 28px var(--accent-soft);
+}
+
+.hint-button,
+.hint-card,
+.hint-card-icon,
+.ai-feedback-icon,
+.ai-feedback-score {
+  color: var(--accent-light);
+  background: var(--accent-soft);
+  border-color: var(--border);
+}
+
+.hint-button:hover:not(:disabled) {
+  background: var(--accent-soft);
+  border-color: var(--accent-light);
+}
+
+.ai-feedback {
+  background: linear-gradient(135deg, var(--accent-soft), var(--bg-card) 65%);
+}
+
+.ai-feedback-body {
+  color: var(--text-secondary);
+  background: var(--bg-secondary);
+  border-color: var(--border);
+}
+
+.ai-feedback-score strong {
+  color: var(--text-primary);
+}
+
+.interview-next-button {
+  border-color: var(--border);
+}
+

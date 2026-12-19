@@ -146,12 +146,13 @@
 
 .setup-intro h1 span {
   display: block;
-  background: linear-gradient(100deg, #9a8fff, #c5c0ff, #7c6cff);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: setup-shimmer 5s ease-in-out infinite;
+  background: transparent !important;
+  background-image: none !important;
+  color: var(--accent);
+  -webkit-text-fill-color: var(--accent);
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  animation: none;
 }
 
 .setup-intro > p:last-child {
@@ -675,4 +676,194 @@
 .question-counter-value span {
   color: var(--text-secondary);
   font-size: 12px;
+}
+/* =================================
+   INTERVIEW SETUP THEME INTEGRATION
+================================= */
+
+.setup-page {
+  background:
+    radial-gradient(circle at 15% 15%, var(--accent-soft), transparent 28%),
+    radial-gradient(circle at 85% 75%, var(--accent-soft), transparent 25%),
+    var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.setup-brand-logo {
+  filter: drop-shadow(0 0 10px var(--accent-soft));
+}
+
+.setup-glow-one,
+.setup-glow-two {
+  background: var(--accent);
+}
+
+.setup-intro-icon {
+  border-color: var(--border);
+  background: var(--accent-soft);
+  color: var(--accent-light);
+  box-shadow: 0 0 35px var(--accent-soft);
+}
+
+.setup-intro h1 span {
+  background: linear-gradient(
+    100deg,
+    var(--accent-light),
+    var(--text-primary),
+    var(--accent)
+  );
+  background-size: 200% auto;
+}
+
+.setup-card {
+  background: var(--bg-card);
+  border-color: var(--border);
+}
+
+.setup-card::before {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--accent-light),
+    transparent
+  );
+}
+
+.setup-field input[type="text"],
+.setup-field select {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+.setup-field input[type="text"]:focus,
+.setup-field select:focus {
+  border-color: var(--accent);
+  background: var(--bg-secondary);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.question-heading strong,
+.question-count-value {
+  border-color: var(--border);
+  background: var(--accent-soft);
+  color: var(--accent-light);
+}
+
+.setup-field input[type="range"],
+.question-count-field input[type="range"] {
+  accent-color: var(--accent);
+}
+
+.question-count-hint {
+  color: var(--text-secondary);
+}
+
+.ai-notice {
+  border-color: var(--border);
+  background: var(--accent-soft);
+}
+
+.generate-button {
+  background: linear-gradient(135deg, var(--accent-light), var(--accent));
+  box-shadow: 0 14px 35px var(--accent-soft);
+}
+
+.generate-button:hover {
+  box-shadow: 0 18px 42px var(--accent-soft);
+}
+
+.question-counter {
+  border-color: var(--border);
+  background: var(--accent-soft);
+}
+
+.question-counter-button {
+  border-color: var(--border);
+  background: var(--accent-soft);
+  color: var(--accent-light);
+}
+
+.question-counter-button:hover:not(:disabled) {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.question-counter-value strong {
+  color: var(--accent-light);
+}
+/* =====================================
+   PRACTICE PAGE - DESKTOP SPACE USAGE
+===================================== */
+
+.setup-container {
+  width: min(100%, 1100px);
+  max-width: 1100px;
+}
+
+.setup-card {
+  width: 100%;
+  max-width: 850px;
+  padding: 32px;
+}
+
+.setup-intro {
+  max-width: 850px;
+}
+
+.setup-field input[type="text"],
+.setup-field select {
+  min-height: 48px;
+}
+
+.setup-fields {
+  column-gap: 20px;
+  row-gap: 22px;
+}
+
+@media (max-width: 900px) {
+  .setup-container {
+    width: 100%;
+  }
+
+  .setup-card {
+    max-width: 100%;
+    padding: 24px;
+  }
+}
+/* =====================================
+   INTERVIEW SETUP - LARGER CONFIG CARD
+===================================== */
+
+.setup-card {
+  width: 100%;
+  max-width: 900px;
+  padding: 40px 44px;
+  box-sizing: border-box;
+  border-radius: 22px;
+}
+
+.setup-card h2 {
+  font-size: 28px;
+}
+
+.setup-field input[type="text"],
+.setup-field select {
+  min-height: 52px;
+  font-size: 15px;
+}
+
+.setup-field label {
+  font-size: 15px;
+}
+
+.question-count-field {
+  padding: 22px;
+  min-height: 88px;
+}
+
+@media (max-width: 650px) {
+  .setup-card {
+    padding: 28px 22px;
+  }
 }

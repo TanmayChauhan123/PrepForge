@@ -162,14 +162,8 @@ function Register() {
 
           {error && <p className="auth-error">{error}</p>}
 
-          <button
-            type="submit"
-            className="primary-button auth-submit"
-            disabled={loading}
-          >
+          <button type="submit" className="auth-submit" disabled={loading}>
             {loading ? "Creating account..." : "Create account"}
-
-            {!loading}
           </button>
         </form>
 

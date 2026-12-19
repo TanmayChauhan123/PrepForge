@@ -717,3 +717,118 @@
     grid-template-columns: 1fr;
   }
 }
+/* ================================
+   GLOBAL THEME INTEGRATION
+================================ */
+
+.progress-page {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.progress-icon,
+.history-session-icon {
+  color: var(--accent-light);
+  background: var(--accent-soft);
+  border-color: var(--border);
+}
+
+.progress-header p,
+.analytics-eyebrow {
+  color: var(--accent-light);
+}
+
+.progress-header span,
+.progress-stat-card span,
+.progress-stat-card small {
+  color: var(--text-secondary);
+}
+
+.progress-stat-card,
+.progress-detail-card,
+.strength-card {
+  background: var(--bg-card);
+  border-color: var(--border);
+}
+
+.progress-stat-card strong,
+.progress-detail-heading strong,
+.topic-performance-info strong,
+.history-item-result > strong,
+.strength-card strong {
+  color: var(--accent-light);
+}
+
+.progress-stat-card:hover,
+.history-item:hover {
+  border-color: var(--accent-light);
+}
+
+.progress-detail-card h2,
+.analytics-section-heading h2,
+.history-heading h2,
+.strength-card h3,
+.topic-performance-info h3,
+.history-session-info h3 {
+  color: var(--text-primary);
+}
+
+.analytics-section-heading p,
+.history-heading p,
+.history-session-info p,
+.strength-label,
+.strength-card p,
+.insight-empty {
+  color: var(--text-secondary);
+}
+
+.analytics-score-badge,
+.history-count,
+.history-view-link,
+.history-start-link,
+.improving-topic-list span {
+  color: var(--accent-light);
+  background: var(--accent-soft);
+  border-color: var(--border);
+}
+
+.completion-progress-track,
+.topic-progress-track {
+  background: var(--accent-soft);
+}
+
+.completion-progress-fill,
+.topic-progress-fill {
+  background: linear-gradient(90deg, var(--accent), var(--accent-light));
+}
+
+.analytics-grid div {
+  border-color: var(--border);
+}
+
+.analytics-chart-footer {
+  border-color: var(--border);
+  color: var(--text-secondary);
+}
+
+.analytics-chart-footer strong,
+.analytics-empty svg {
+  color: var(--accent-light);
+}
+
+.analytics-empty h3 {
+  color: var(--text-primary);
+}
+
+.history-item {
+  background: var(--bg-secondary);
+  border-color: var(--border);
+}
+
+.history-item:hover {
+  background: var(--accent-soft);
+}
+
+.history-view-link:hover {
+  background: var(--accent-soft);
+}
