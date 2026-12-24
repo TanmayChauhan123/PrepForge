@@ -68,7 +68,14 @@ function InterviewSetup() {
             "Content-Type": "application/json",
             Authorization: `Bearer ${token}`,
           },
-          body: JSON.stringify(formData),
+          body: JSON.stringify({
+            ...formData,
+            aiProvider:
+              JSON.parse(localStorage.getItem("user") || "{}").aiProvider ||
+              JSON.parse(localStorage.getItem("interviewPreferences") || "{}")
+                .aiProvider ||
+              "ollama",
+          }),
         },
       );
 

@@ -16,6 +16,7 @@ const preferenceDefaults = {
   count: 5,
   feedbackDetail: "Balanced",
   hintsEnabled: true,
+  aiProvider: "ollama",
 };
 const appearanceDefaults = {
   theme: "dark",
@@ -126,10 +127,50 @@ function Settings() {
       setError(err.message || "Unable to update profile.");
     }
   };
+  const handleSavePreferences = async () => {
+    try {
+      const token = localStorage.getItem("token");
 
-  const handleSavePreferences = () => {
-    localStorage.setItem("interviewPreferences", JSON.stringify(preferences));
-    setPreferenceMessage("Interview preferences saved successfully!");
+      if (!token) {
+        throw new Error("Please log in again.");
+      }
+
+      const response = await fetch("http://localhost:5000/api/auth/profile", {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          name: name.trim(),
+          targetRole: targetRole.trim(),
+          aiProvider: preferences.aiProvider,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Failed to save AI preferences");
+      }
+
+      localStorage.setItem("interviewPreferences", JSON.stringify(preferences));
+
+      const existingUser = JSON.parse(localStorage.getItem("user") || "{}");
+
+      localStorage.setItem(
+        "user",
+        JSON.stringify({
+          ...existingUser,
+          ...data.user,
+        }),
+      );
+
+      setPreferenceMessage("AI preferences saved successfully!");
+    } catch (err) {
+      setPreferenceMessage("");
+      alert(err.message || "Unable to save AI preferences.");
+    }
   };
 
   const handleSaveAppearance = () => {
@@ -279,6 +320,29 @@ function Settings() {
 
       <div className="settings-form">
         <div className="settings-preference-field">
+          <div className="settings-preference-field">
+            <label htmlFor="ai-provider">AI provider</label>
+
+            <select
+              id="ai-provider"
+              value={preferences.aiProvider}
+              onChange={(e) => {
+                setPreferences((prev) => ({
+                  ...prev,
+                  aiProvider: e.target.value,
+                }));
+                setPreferenceMessage("");
+              }}
+            >
+              <option value="ollama">Local AI (Ollama)</option>
+              <option value="gemini">Cloud AI (Gemini)</option>
+            </select>
+
+            <p className="settings-field-description">
+              Choose whether PrepForge should use AI running locally through
+              Ollama or the cloud service managed by PrepForge.
+            </p>
+          </div>
           <label htmlFor="feedback-detail">Feedback detail</label>
           <select
             id="feedback-detail"

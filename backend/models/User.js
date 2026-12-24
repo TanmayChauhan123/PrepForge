@@ -23,6 +23,11 @@ const userSchema = new mongoose.Schema(
       type: String,
       default: "Software Engineer",
     },
+    aiProvider: {
+      type: String,
+      enum: ["ollama", "gemini"],
+      default: "ollama",
+    },
   },
   {
     timestamps: true,

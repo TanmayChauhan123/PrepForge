@@ -49,6 +49,7 @@ router.post("/register", async (req, res) => {
         name: user.name,
         email: user.email,
         targetRole: user.targetRole,
+        aiProvider: user.aiProvider,
       },
     });
   } catch (error) {
@@ -89,6 +90,7 @@ router.post("/login", async (req, res) => {
         name: user.name,
         email: user.email,
         targetRole: user.targetRole,
+        aiProvider: user.aiProvider,
       },
     });
   } catch (error) {
@@ -113,7 +115,7 @@ router.put("/profile", async (req, res) => {
 
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-    const { name, targetRole } = req.body;
+    const { name, targetRole, aiProvider } = req.body;
 
     if (!name?.trim() || !targetRole?.trim()) {
       return res.status(400).json({
@@ -126,6 +128,7 @@ router.put("/profile", async (req, res) => {
       {
         name: name.trim(),
         targetRole: targetRole.trim(),
+        ...(aiProvider && { aiProvider }),
       },
       {
         new: true,
@@ -146,6 +149,7 @@ router.put("/profile", async (req, res) => {
         name: user.name,
         email: user.email,
         targetRole: user.targetRole,
+        aiProvider: user.aiProvider,
       },
     });
   } catch (error) {

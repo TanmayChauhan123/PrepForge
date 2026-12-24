@@ -155,7 +155,7 @@ Return exactly ${questionCount} questions in this JSON format:
 }
 `;
 
-    const aiResponse = await generateWithOllama(prompt);
+    const aiResponse = await generateWithOllama(prompt, req.user.aiProvider);
 
     let questions;
 
@@ -334,7 +334,7 @@ Feedback length guidelines:
 - do not include additional fields
 `;
 
-      const aiResponse = await generateWithOllama(prompt);
+      const aiResponse = await generateWithOllama(prompt, req.user.aiProvider);
 
       let evaluation;
 
@@ -472,7 +472,7 @@ Do not return code fences.
 Do not include additional fields.
 `;
 
-      const aiResponse = await generateWithOllama(prompt);
+      const aiResponse = await generateWithOllama(prompt, req.user.aiProvider);
 
       let hintData;
 
